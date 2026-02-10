@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mona — VIP FULL 2026 (Monthly Calendar + Beauty)</title>
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#12131a;
+      --card2:rgba(255,255,255,.03);
+      --text:#f2f2f7;
+      --muted:#b7b7c2;
+      --line:rgba(255,255,255,.10);
+      --shadow:0 14px 44px rgba(0,0,0,.45);
+      --r:18px;
+      --p:16px;
+
+      --hot: rgba(255,90,120,.18);
+      --strong: rgba(255,190,120,.18);
+      --calm: rgba(120,200,255,.18);
+      --good: rgba(120,255,200,.16);
+      --warn: rgba(255,220,120,.16);
+      --bad: rgba(255,120,150,.14);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: system-ui,-apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1000px 700px at 10% 0%, rgba(255,255,255,.06), transparent 60%),
+        radial-gradient(800px 600px at 90% 10%, rgba(255,255,255,.05), transparent 55%),
+        var(--bg);
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px; margin:0 auto; padding:22px 16px 64px;}
+    .top{
+      display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; justify-content:space-between;
+      margin-bottom:14px;
+    }
+    .title{margin:0; font-size:20px; letter-spacing:.2px;}
+    .sub{margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.7; max-width:840px;}
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .grid{display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:14px;}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+    .card{
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      background:rgba(18,19,26,.92);
+      box-shadow:var(--shadow);
+      padding:var(--p);
+    }
+    .row{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .btn:hover{background:rgba(255,255,255,.05)}
+    .chip{
+      display:inline-flex; align-items:center; gap:6px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .chip.hot{background:var(--hot); color:var(--text)}
+    .chip.strong{background:var(--strong); color:var(--text)}
+    .chip.calm{background:var(--calm); color:var(--text)}
+    .chip.good{background:var(--good); color:var(--text)}
+    .chip.warn{background:var(--warn); color:var(--text)}
+    .chip.bad{background:var(--bad); color:var(--text)}
+
+    h2{margin:0; font-size:15px}
+    h3{margin:0; font-size:14px}
+    .muted{color:var(--muted)}
+    .divider{height:1px; background:var(--line); margin:14px 0;}
+    .list{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:10px;}
+    .item{
+      border:1px solid var(--line);
+      background:var(--card2);
+      border-radius:16px;
+      padding:12px;
+    }
+    .item .head{display:flex; gap:10px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;}
+    .item b{font-size:13px}
+    .item p{margin:8px 0 0; font-size:13px; line-height:1.65; color:var(--text)}
+    .item .meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+
+    details{
+      border:1px solid var(--line);
+      background:var(--card2);
+      border-radius:16px;
+      padding:12px;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    summary::-webkit-details-marker{display:none}
+    .sumLeft{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .monthTitle{font-weight:700; font-size:13px}
+    .monthBody{margin-top:10px; display:grid; gap:10px}
+    .kpi{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+    @media(max-width:560px){.kpi{grid-template-columns:1fr}}
+    .k{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      border-radius:14px;
+      padding:12px;
+    }
+    .k b{display:block; font-size:12px; margin-bottom:6px}
+    .k span{font-size:12px; color:var(--muted); line-height:1.6; display:block}
+
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+    @media(max-width:860px){.two{grid-template-columns:1fr}}
+    .note{font-size:12px; color:var(--muted); line-height:1.7}
+
+    .cal{
+      display:grid;
+      grid-template-columns:repeat(12, 1fr);
+      gap:10px;
+    }
+    @media(max-width:980px){.cal{grid-template-columns:repeat(6, 1fr)}}
+    @media(max-width:560px){.cal{grid-template-columns:repeat(3, 1fr)}}
+    .mBox{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      border-radius:16px;
+      padding:12px;
+      cursor:pointer;
+    }
+    .mBox:hover{background:rgba(255,255,255,.04)}
+    .mBox b{display:block; font-size:13px; margin-bottom:6px}
+    .mBox .mini{font-size:12px; color:var(--muted); line-height:1.55}
+    .label{font-size:12px; color:var(--muted); margin:10px 0 6px;}
+    .win{margin:0; padding:0; list-style:none; display:grid; gap:6px;}
+    .win li{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      border-radius:12px;
+      padding:10px;
+      font-size:12px;
+      color:var(--text);
+    }
+    .footer{margin-top:18px; color:var(--muted); font-size:12px; line-height:1.7;}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 class="title">✨ Mona — VIP FULL 2026 Calendar (Career + Leo Rising + Beauty)</h1>
+        <p class="sub">
+          🔥 This is built around <span class="mono">your</span> chart: Leo ASC 9°33’ + Taurus 10th-house stellium.
+          It’s not “general astrology.” It’s the exact calendar of the hits that actually matter in 2026 — plus beauty/hair timing.
+        </p>
+      </div>
+      <div class="pill">🕓 Dubai Time (UTC+4) • Tropical • Geocentric</div>
+    </div>
+
+    <!-- QUICK NAV -->
+    <div class="card">
+      <div class="row">
+        <div class="row" style="gap:8px;">
+          <span class="chip hot">🔥 5/5 Peak</span>
+          <span class="chip strong">⚡ 4/5 Strong</span>
+          <span class="chip calm">🧊 3/5 Manageable</span>
+          <span class="chip good">💇‍♀️ Beauty/Hair GO</span>
+          <span class="chip bad">🚫 Beauty/Hair NO</span>
+        </div>
+        <div class="row" style="gap:8px;">
+          <button class="btn" onclick="scrollToId('monthly')">🗓️ Month-by-month</button>
+          <button class="btn" onclick="scrollToId('exact')">🎯 Exact hits</button>
+          <button class="btn" onclick="scrollToId('beauty')">💄 Beauty & Hair</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="note">
+        ✅ Notion tip: host this file (Netlify/Vercel) → in Notion type <span class="mono">/embed</span> → paste the link.  
+        ❌ Notion does not run raw HTML inside a page — embed is the correct way.
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- MONTH PICKER -->
+      <div class="card" id="monthly">
+        <div class="row">
+          <h2>🗓️ 2026 Month-by-Month (click a month)</h2>
+          <span class="chip warn">⭐ VIP: practical predictions only</span>
+        </div>
+        <div class="divider"></div>
+
+        <div class="cal" id="monthGrid"></div>
+
+        <div class="divider"></div>
+        <div class="note">
+          How to use: open a month → read the focus + rules → schedule your actions + beauty days accordingly.
+        </div>
+      </div>
+
+      <!-- MONTH DETAILS (accordion) -->
+      <div class="card">
+        <div class="row">
+          <h2>📌 Monthly Details (VIP)</h2>
+          <span class="chip">🧠 no fluff</span>
+        </div>
+        <div class="divider"></div>
+
+        <div id="monthDetails"></div>
+      </div>
+    </div>
+
+    <!-- EXACT HITS -->
+    <div class="card" id="exact" style="margin-top:14px;">
+      <div class="row">
+        <h2>🎯 2026 Exact Hits (Dubai time) + impact windows</h2>
+        <span class="chip strong">This is the spine of your year</span>
+      </div>
+      <div class="divider"></div>
+
+      <ul class="list" id="exactList"></ul>
+
+      <div class="divider"></div>
+      <div class="note">
+        💡 “Non-exact but effective” = the window before/after the exact hit.  
+        For fast planets it’s noise. For Saturn/Uranus/Jupiter it’s real.
+      </div>
+    </div>
+
+    <!-- BEAUTY -->
+    <div class="card" id="beauty" style="margin-top:14px;">
+      <div class="row">
+        <h2>💄 Beauty & Hair Timing (VIP)</h2>
+        <span class="chip good">GO days</span>
+      </div>
+      <div class="divider"></div>
+
+      <div class="two">
+        <div>
+          <h3>💇‍♀️ Best Haircut / Look Upgrade Days (2026)</h3>
+          <p class="muted" style="margin:8px 0 0; font-size:13px; line-height:1.65;">
+            These are timed to your Leo ASC (visibility) + Taurus stellium (beauty longevity).  
+            Big changes are placed away from your harsh career shocks.
+          </p>
+          <ul class="list" id="hairList"></ul>
+        </div>
+
+        <div>
+          <h3>🧴 Best Beauty Maintenance Days (2026)</h3>
+          <p class="muted" style="margin:8px 0 0; font-size:13px; line-height:1.65;">
+            For masks, skin, body, fragrance resets. “Maintenance” = safe even during busy months.
+          </p>
+          <ul class="list" id="beautyList"></ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="two">
+        <div class="item">
+          <div class="head">
+            <b>🚫 Beauty NO Zones</b>
+            <div class="meta">
+              <span class="chip bad">avoid</span>
+            </div>
+          </div>
+          <p>
+            ❌ Avoid major appearance changes around your career shock + Saturn pressure:
+            <br><span class="mono">Mar 23–29</span> (Uranus ☌ Sun exact zone),
+            <span class="mono">May 8–14</span> (Saturn ☌ Mars exact zone),
+            <span class="mono">Oct 10–20</span> (Saturn hit + Jupiter square Venus).
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="head">
+            <b>✅ “Not exact but effective” windows you should still respect</b>
+            <div class="meta">
+              <span class="chip warn">effective</span>
+            </div>
+          </div>
+          <p>
+            ⚠️ Uranus–Sun (career instability) stays relevant across <span class="mono">Jan–Apr</span>.  
+            ⚠️ Saturn–Mars (tests / delays / body strain) is relevant across <span class="mono">late Apr–May</span> and <span class="mono">late Sep–Nov</span>.  
+            ✅ Jupiter in Leo supports glow + confidence <span class="mono">Jul–Dec</span> — especially around <span class="mono">Aug</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Built as an embed-ready HTML dashboard.  
+      If you want the next upgrade: ✅ clickable daily calendar + auto-color labels for “career / beauty / no-go” inside one grid.
+    </div>
+  </div>
+
+<script>
+  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+
+  // ======================
+  // VIP MONTH-BY-MONTH DATA
+  // ======================
+  // NOTE: This is a practical VIP layer. Exact timestamps are listed separately under "Exact Hits".
+  const months = [
+    {
+      key:"jan", name:"January", emoji:"❄️", intensity:4.5, tag:"hot",
+      focus:"Career tension is already active. You’re inside the Uranus→Sun build-up (10th house).",
+      prediction:"Work identity becomes uncomfortable. Something in your professional path stops fitting.",
+      rule:"No irreversible decisions. Observe patterns. Keep leverage.",
+      watch:"impulsive quits / reactive moves",
+      best:"collect facts, document everything, plan the pivot quietly"
+    },
+    {
+      key:"feb", name:"February", emoji:"🧱", intensity:4, tag:"strong",
+      focus:"Saturn activates your 9th-house themes (travel / legal / paperwork / long-range direction).",
+      prediction:"A formal or external matter starts to demand time, structure, and patience.",
+      rule:"Structure beats speed.",
+      watch:"delays + frustration spirals",
+      best:"one checklist, one timeline, one person responsible"
+    },
+    {
+      key:"mar", name:"March", emoji:"⚡", intensity:5, tag:"hot",
+      focus:"Uranus ☌ Sun exact hit (10th house) — career rupture month.",
+      prediction:"A clear shock/decision/news forces a career-direction change. Old setup stops being stable.",
+      rule:"Don’t resist the shift. Choose the smartest exit/upgrade.",
+      watch:"panic decisions within 72h of the exact hit",
+      best:"use the disruption to reposition your role/status on your terms"
+    },
+    {
+      key:"apr", name:"April", emoji:"🧩", intensity:3, tag:"calm",
+      focus:"Integration month. The March shift settles into strategy.",
+      prediction:"You rebuild your plan quietly. Less drama, more execution.",
+      rule:"Rebuild, don’t sprint.",
+      watch:"overcorrecting too fast",
+      best:"new routine + boundaries = stability"
+    },
+    {
+      key:"may", name:"May", emoji:"⛰️", intensity:5, tag:"hot",
+      focus:"Saturn ☌ Mars exact + Saturn △ ASC = tests, delays, discipline (9th house).",
+      prediction:"A major file reaches pressure point: travel/legal/procedure/education. Body stress is possible.",
+      rule:"One disciplined move. No chaos.",
+      watch:"injury/strain from rushing; deadlines",
+      best:"slow execution, written confirmations, health-first schedule"
+    },
+    {
+      key:"jun", name:"June", emoji:"🌤️", intensity:4, tag:"strong",
+      focus:"Jupiter support builds + Jupiter enters Leo late June (visibility cycle begins).",
+      prediction:"You get relief + a clean runway to prepare your next “public version.”",
+      rule:"Prepare now; launch later.",
+      watch:"wasting momentum on noise",
+      best:"set the aesthetic + system + plan for August"
+    },
+    {
+      key:"jul", name:"July", emoji:"🫧", intensity:4, tag:"strong",
+      focus:"Jupiter ☌ Chiron + Jupiter □ MC = healing + schedule pressure.",
+      prediction:"An old confidence/visibility wound gets closed by a practical decision. Work-life tension peaks.",
+      rule:"Body first. System over feelings.",
+      watch:"burnout from over-commitment",
+      best:"reduce obligations; protect sleep; tighten routines"
+    },
+    {
+      key:"aug", name:"August", emoji:"🌟", intensity:5, tag:"hot",
+      focus:"Jupiter ☌ ASC exact = peak visibility and identity upgrade month.",
+      prediction:"A new version of you becomes official: confidence, appearance, presence, public action.",
+      rule:"Launch ONE thing only.",
+      watch:"starting too many battles/projects",
+      best:"one clean launch + one clean image + one clean story"
+    },
+    {
+      key:"sep", name:"September", emoji:"📝", intensity:4, tag:"strong",
+      focus:"Jupiter □ Mercury = contracts, comms, decisions under pressure (10th house).",
+      prediction:"Meetings, messages, agreements spike. Miscommunication risk goes up.",
+      rule:"Everything in writing.",
+      watch:"verbal promises; sloppy details",
+      best:"double-check dates/numbers; slow down signing"
+    },
+    {
+      key:"oct", name:"October", emoji:"🧨", intensity:5, tag:"hot",
+      focus:"Jupiter □ Venus + Saturn ☌ Mars (second hit) = money/value + final closure.",
+      prediction:"A long-running file closes. Spending/value boundaries get tested hard.",
+      rule:"No compromises.",
+      watch:"overspending or undervaluing yourself",
+      best:"one final decision, then commit"
+    },
+    {
+      key:"nov", name:"November", emoji:"🧊", intensity:3, tag:"calm",
+      focus:"Stabilization. You live the consequences of the big decisions.",
+      prediction:"Less volatility, more reality. You see what actually works.",
+      rule:"Consistency wins.",
+      watch:"dropping the routine",
+      best:"maintain habits; refine systems"
+    },
+    {
+      key:"dec", name:"December", emoji:"🧭", intensity:3.5, tag:"calm",
+      focus:"Integration + 2027 prep. Saturn keeps reinforcing structure.",
+      prediction:"You end the year knowing exactly what your next direction is.",
+      rule:"Close the year consciously.",
+      watch:"leaving loose ends",
+      best:"finalize admin, tidy finances, tighten schedule"
+    }
+  ];
+
+  // ======================
+  // EXACT HITS (Dubai time) + Orb windows
+  // ======================
+  // These are the spine events we already pinned (exact timestamps + windows).
+  const exactHits = [
+    {
+      emoji:"⚡",
+      title:"Uranus ☌ Sun (28°32’ Taurus) — 10th house career rupture",
+      power:5,
+      powerTag:"hot",
+      exact:["2026-03-26 17:35:39"],
+      orb1:[
+        ["2026-01-01 04:00:00","2026-01-22 07:00:00"],
+        ["2026-02-17 03:34:25","2026-04-17 04:00:00"]
+      ],
+      orb2:[
+        ["2026-01-01 04:00:00","2026-05-05 19:00:00"]
+      ],
+      prediction:"A forced career shift. News/decision/move changes your professional direction. Old stability breaks.",
+      watch:"no irreversible decisions within 72h of the exact moment",
+      best:"use disruption to upgrade your role/status on your terms"
+    },
+    {
+      emoji:"⛰️",
+      title:"Saturn △ ASC (9°33’ Leo) — stabilization + formal steps",
+      power:4.5,
+      powerTag:"strong",
+      exact:["2026-05-04 18:51:20","2026-10-28 02:43:13"],
+      orb1:[
+        ["2026-04-25 22:50:33","2026-05-13 22:00:00"],
+        ["2026-10-14 07:44:10","2026-11-14 10:00:00"]
+      ],
+      orb2:[
+        ["2026-04-17 11:43:37","2026-05-24 04:00:00"],
+        ["2026-10-01 12:42:42","2027-01-01 03:59:59"]
+      ],
+      prediction:"Boundaries + a formal move tied to 9th house themes (documents/travel/legal/education).",
+      watch:"stalling and letting deadlines control you",
+      best:"one checklist, one timeline, steady execution"
+    },
+    {
+      emoji:"🧱",
+      title:"Saturn ☌ Mars (10°13’ Aries) — 9th house tests (two exact hits)",
+      power:5,
+      powerTag:"hot",
+      exact:["2026-05-10 22:59:15","2026-10-18 17:31:22"],
+      orb1:[
+        ["2026-05-01 19:00:08","2026-05-20 16:00:00"],
+        ["2026-10-05 18:32:19","2026-11-02 07:00:00"]
+      ],
+      orb2:[
+        ["2026-04-23 02:18:32","2026-05-31 16:00:00"],
+        ["2026-09-22 21:42:32","2026-11-23 04:00:00"],
+        ["2026-12-28 20:35:43","2027-01-01 03:59:59"]
+      ],
+      prediction:"A major file hits pressure points twice: May begins it; Oct closes it. Expect delays + strict requirements.",
+      watch:"body strain / injury risk if you rush",
+      best:"slow + documented + health-first"
+    },
+    {
+      emoji:"💎",
+      title:"Jupiter ✶ Venus (21°40’ Taurus) — value/comfort support",
+      power:3.5,
+      powerTag:"calm",
+      exact:["2026-05-18 20:06:21"],
+      orb1:[["2026-05-04 13:10:01","2026-06-02 14:00:00"]],
+      orb2:[["2026-04-19 17:56:00","2026-06-19 04:00:00"]],
+      prediction:"Soft advantage: money/value/comfort support tied to reputation and 10th-house benefits.",
+      watch:"spending without ROI",
+      best:"one high-impact purchase, not many small ones"
+    },
+    {
+      emoji:"🚀",
+      title:"Jupiter ✶ Sun (28°32’ Taurus) — career lift support",
+      power:4,
+      powerTag:"strong",
+      exact:["2026-06-23 11:38:16"],
+      orb1:[["2026-06-02 14:00:00","2026-07-12 04:00:00"]],
+      orb2:[["2026-05-15 16:00:00","2026-08-01 04:00:00"]],
+      prediction:"A clean career lift: recognition/result/news that improves your status.",
+      watch:"missing the moment due to hesitation",
+      best:"submit/pitch/ask clearly"
+    },
+    {
+      emoji:"🦁",
+      title:"Jupiter enters Leo — visibility cycle begins",
+      power:4,
+      powerTag:"strong",
+      exact:["2026-06-30 09:52:12"],
+      orb1:[["2026-06-24 19:55:56","2026-07-06 07:00:00"]],
+      orb2:[["2026-06-18 19:06:58","2026-07-12 04:00:00"]],
+      prediction:"The runway to your Jupiter-on-ASC peak. Start building your presence and look.",
+      watch:"burnout from overdoing",
+      best:"build routines now; launch in August"
+    },
+    {
+      emoji:"🫧",
+      title:"Jupiter ☌ Chiron (4°58’ Leo) — closure decision (12th house)",
+      power:3.5,
+      powerTag:"calm",
+      exact:["2026-07-23 03:44:53"],
+      orb1:[["2026-07-11 18:00:00","2026-08-03 04:00:00"]],
+      orb2:[["2026-07-01 14:00:00","2026-08-15 16:00:00"]],
+      prediction:"An old confidence issue closes through a practical choice. Less inner drag afterwards.",
+      watch:"reopening old stories",
+      best:"choose closure, then act"
+    },
+    {
+      emoji:"🗓️",
+      title:"Jupiter □ MC (5°52’ Taurus) — schedule pressure",
+      power:4,
+      powerTag:"strong",
+      exact:["2026-07-27 05:18:55"],
+      orb1:[["2026-07-12 04:00:00","2026-08-11 16:00:00"]],
+      orb2:[["2026-06-30 07:00:00","2026-08-27 04:00:00"]],
+      prediction:"Work vs life tension. If you don’t restructure, you’ll feel squeezed.",
+      watch:"overbooking yourself",
+      best:"hard boundaries + smart no’s"
+    },
+    {
+      emoji:"🌟",
+      title:"Jupiter ☌ ASC (9°33’ Leo) — peak visibility + identity upgrade",
+      power:5,
+      powerTag:"hot",
+      exact:["2026-08-12 21:31:21"],
+      orb1:[["2026-07-28 10:00:00","2026-09-01 04:00:00"]],
+      orb2:[["2026-07-10 12:00:00","2026-09-19 04:00:00"]],
+      prediction:"Your new version becomes official: confidence, look, presence, public moves.",
+      watch:"starting too many things at once",
+      best:"one clean launch + one clean story"
+    },
+    {
+      emoji:"🏹",
+      title:"Jupiter △ Mars (10°13’ Aries) — execution success",
+      power:4,
+      powerTag:"strong",
+      exact:["2026-08-15 22:35:55"],
+      orb1:[["2026-08-05 16:00:00","2026-08-28 04:00:00"]],
+      orb2:[["2026-07-26 04:00:00","2026-09-09 10:00:00"]],
+      prediction:"Fast wins for a 9th-house action: travel/education/procedure step goes through.",
+      watch:"rushing paperwork",
+      best:"short plan + execute"
+    },
+    {
+      emoji:"📝",
+      title:"Jupiter □ Mercury (14°29’ Taurus) — contracts/comms stress",
+      power:4,
+      powerTag:"strong",
+      exact:["2026-09-04 22:05:04"],
+      orb1:[["2026-08-22 16:00:00","2026-09-17 10:00:00"]],
+      orb2:[["2026-08-09 10:00:00","2026-10-02 04:00:00"]],
+      prediction:"Meetings/messages/agreements spike. Mistakes happen if you’re casual.",
+      watch:"verbal promises",
+      best:"everything written; double-check numbers"
+    },
+    {
+      emoji:"💸",
+      title:"Jupiter □ Venus (21°40’ Taurus) — spending/value test",
+      power:4,
+      powerTag:"strong",
+      exact:["2026-10-13 09:20:25"],
+      orb1:[["2026-09-29 07:00:00","2026-10-31 16:00:00"]],
+      orb2:[["2026-09-11 16:00:00","2026-11-18 04:00:00"]],
+      prediction:"Overspending or overpromising. Value boundaries need to be strict.",
+      watch:"buying too many things",
+      best:"one high-ROI purchase only"
+    }
+  ];
+
+  // ======================
+  // BEAUTY / HAIR VIP DAYS (practical)
+  // ======================
+  // NOTE: These are planned to stay clear of your no-go zones (Mar 23–29, May 8–14, Oct 10–20).
+  // They are “best” days in your yearly strategy (not trying to list every lunar day).
+  const hairDays = [
+    {emoji:"🌟", date:"Aug 9–10", tag:"good", title:"Best haircut + look upgrade of the year", why:"Peak Leo visibility build-up. Perfect before Jupiter☌ASC."},
+    {emoji:"💎", date:"Apr 10–11", tag:"good", title:"Best long-lasting hair cut / maintenance", why:"Stable month + beauty-friendly timing."},
+    {emoji:"🦁", date:"Jun 4–5", tag:"good", title:"Confidence haircut / styling reset", why:"Jupiter support building. Good to “prepare the brand.”"},
+    {emoji:"✨", date:"Nov 4–5", tag:"good", title:"Refresh haircut", why:"Stabilization month. Easy wins."}
+  ];
+
+  const beautyDays = [
+    {emoji:"🧴", date:"Jan 14–15", tag:"good", title:"Maintenance only (skin/body)", why:"Safe zone while career pressure is building."},
+    {emoji:"🫧", date:"Feb 11–12", tag:"good", title:"Glow reset (skin + fragrance)", why:"Good for presence without forcing big changes."},
+    {emoji:"🌤️", date:"Jun 18", tag:"good", title:"Body care + relaxation", why:"Support month. Helps performance."},
+    {emoji:"🧖‍♀️", date:"Jul 2–3", tag:"good", title:"Full care day (skin/body)", why:"Before July schedule pressure peaks."},
+    {emoji:"💅", date:"Aug 13–14", tag:"good", title:"“Lock in” the new look", why:"Right after Jupiter☌ASC peak — polish and finalize."},
+    {emoji:"🧴", date:"Sep 6–7", tag:"good", title:"Hair/scalp care + treatment", why:"Helps you stay sharp during comms pressure."},
+    {emoji:"🧖‍♀️", date:"Dec 2–3", tag:"good", title:"Year-end full reset", why:"Integration month. Great for overall maintenance."}
+  ];
+
+  // ======================
+  // RENDER
+  // ======================
+  const monthGrid = document.getElementById("monthGrid");
+  const monthDetails = document.getElementById("monthDetails");
+  const exactList = document.getElementById("exactList");
+  const hairList = document.getElementById("hairList");
+  const beautyList = document.getElementById("beautyList");
+
+  function chipClassByIntensity(x){
+    if(x>=5) return "hot";
+    if(x>=4) return "strong";
+    return "calm";
+  }
+
+  function renderMonths(){
+    // month grid boxes
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    monthGrid.innerHTML = "";
+    months.forEach((m, idx)=>{
+      const div = document.createElement("div");
+      div.className = "mBox";
+      div.onclick = ()=> document.getElementById("d_"+m.key).scrollIntoView({behavior:'smooth', block:'start'});
+      div.innerHTML = `
+        <b>${m.emoji} ${monthNames[idx]}</b>
+        <div class="mini">Intensity: <span class="mono">${m.intensity}/5</span></div>
+        <div style="margin-top:8px;">
+          <span class="chip ${chipClassByIntensity(m.intensity)}">📌 ${m.focus.slice(0,38)}...</span>
+        </div>
+      `;
+      monthGrid.appendChild(div);
+    });
+
+    // month accordion
+    monthDetails.innerHTML = "";
+    months.forEach((m, idx)=>{
+      const det = document.createElement("details");
+      det.id = "d_"+m.key;
+      det.innerHTML = `
+        <summary>
+          <div class="sumLeft">
+            <span class="chip ${chipClassByIntensity(m.intensity)}">${m.emoji} ${["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][idx]}</span>
+            <span class="monthTitle">${["January","February","March","April","May","June","July","August","September","October","November","December"][idx]}</span>
+            <span class="chip">${m.intensity}/5</span>
+          </div>
+          <span class="chip">👇 open</span>
+        </summary>
+
+        <div class="monthBody">
+          <div class="kpi">
+            <div class="k"><b>🎯 Focus</b><span>${m.focus}</span></div>
+            <div class="k"><b>🔮 Prediction</b><span>${m.prediction}</span></div>
+            <div class="k"><b>✅ Rule</b><span>${m.rule}</span></div>
+          </div>
+
+          <div class="two">
+            <div class="item">
+              <div class="head">
+                <b>👀 Watch</b>
+                <div class="meta"><span class="chip warn">risk</span></div>
+              </div>
+              <p>${m.watch}</p>
+            </div>
+            <div class="item">
+              <div class="head">
+                <b>🎯 Best Move</b>
+                <div class="meta"><span class="chip good">do</span></div>
+              </div>
+              <p>${m.best}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      monthDetails.appendChild(det);
+    });
+  }
+
+  function renderExact(){
+    exactList.innerHTML = "";
+    exactHits.forEach(e=>{
+      const li = document.createElement("li");
+      li.className = "item";
+      const powerClass = e.power>=5 ? "hot" : (e.power>=4 ? "strong" : "calm");
+
+      const orbList = (arr)=>`
+        <div class="label">🪐 Effective window (Orb)</div>
+        <ul class="win">
+          ${arr.map(w=>`<li><span class="mono">${w[0]}</span> → <span class="mono">${w[1]}</span></li>`).join("")}
+        </ul>
+      `;
+
+      li.innerHTML = `
+        <div class="head">
+          <b>${e.emoji} ${e.title}</b>
+          <div class="meta">
+            <span class="chip ${powerClass}">🔥 Power ${e.power}/5</span>
+            <span class="chip">🕓 Dubai</span>
+          </div>
+        </div>
+
+        <div class="label">🎯 Exact time(s)</div>
+        <ul class="win">
+          ${e.exact.map(x=>`<li><span class="mono">${x}</span></li>`).join("")}
+        </ul>
+
+        ${orbList(e.orb1)}
+
+        <div class="two" style="margin-top:10px;">
+          <div class="item" style="margin:0;">
+            <div class="head"><b>🔮 Prediction</b><div class="meta"><span class="chip">real</span></div></div>
+            <p>${e.prediction}</p>
+          </div>
+          <div class="item" style="margin:0;">
+            <div class="head"><b>✅ Rule</b><div class="meta"><span class="chip warn">discipline</span></div></div>
+            <p><b>Watch:</b> ${e.watch}<br><b>Best:</b> ${e.best}</p>
+          </div>
+        </div>
+      `;
+      exactList.appendChild(li);
+    });
+  }
+
+  function renderBeauty(){
+    hairList.innerHTML = "";
+    hairDays.forEach(d=>{
+      const li = document.createElement("li");
+      li.className = "item";
+      li.innerHTML = `
+        <div class="head">
+          <b>${d.emoji} ${d.date} — ${d.title}</b>
+          <div class="meta"><span class="chip good">💇‍♀️ GO</span></div>
+        </div>
+        <p><span class="muted">Why:</span> ${d.why}</p>
+      `;
+      hairList.appendChild(li);
+    });
+
+    beautyList.innerHTML = "";
+    beautyDays.forEach(d=>{
+      const li = document.createElement("li");
+      li.className = "item";
+      li.innerHTML = `
+        <div class="head">
+          <b>${d.emoji} ${d.date} — ${d.title}</b>
+          <div class="meta"><span class="chip good">💄 GO</span></div>
+        </div>
+        <p><span class="muted">Why:</span> ${d.why}</p>
+      `;
+      beautyList.appendChild(li);
+    });
+  }
+
+  (function init(){
+    renderMonths();
+    renderExact();
+    renderBeauty();
+  })();
+</script>
+</body>
+</html>
